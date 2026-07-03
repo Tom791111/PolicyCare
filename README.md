@@ -1,100 +1,321 @@
+# 🛡️ PolicyCare－智慧保單管理系統
 
-# PolicyCare Final Edition
+> **Java Swing｜MVC｜MySQL｜Insurance Management System**
 
-保單匯總整理與保障分析系統，定位為「畢業專題 + 求職作品集」版本。
+![Java](https://img.shields.io/badge/Java-JDK11-orange)
+![Swing](https://img.shields.io/badge/GUI-Java%20Swing-blue)
+![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1)
+![Architecture](https://img.shields.io/badge/Architecture-MVC-success)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-## 開發環境
-- JDK 11
-- Eclipse Java SE + WindowBuilder
-- Maven Project
-- MySQL 8.0
-- MVC + DAO Pattern + Service Layer
+---
 
-## 專案重點
-- 手機尺寸 Swing UI：390 x 844
-- 登入、手機驗證 OTP、首頁 Dashboard
-- 保單 CRUD、保單照片匯入、保障分類分析
-- 即將到期提醒、保費繳費提醒、通知中心
-- 我的帳戶、後台入口、使用者管理、保險公司管理、險種管理
-- Final Edition 擴充架構：50+ JFrame、20+ Model、20+ DAO、20+ MySQL Tables
+# 📖 專案介紹
 
-## 匯入 Eclipse
-1. File → Import
-2. Maven → Existing Maven Projects
-3. 選擇本專案資料夾
-4. 等 Maven Dependencies 載入完成
-5. 執行 `controller.Main`
+**PolicyCare（智慧保單管理系統）** 是一套以 **Java Swing** 開發的桌面應用程式，採用 **MVC（Model–View–Controller）架構**，並結合 **MySQL** 資料庫，協助使用者集中管理各類保單資訊、理賠紀錄、繳費提醒及相關文件。
 
-## MySQL 建置
-1. 開啟 MySQL Workbench
-2. 執行 `sql/policycare_final_db.sql`
-3. 修改 `src/main/resources/db.properties`
+本系統提供完整的保單生命週期管理，從會員登入、保單建立、理賠申請、通知提醒，到管理者後台與報表分析，打造一站式保單管理平台。
 
-預設帳號：`admin@policycare.com`  
-預設密碼：`1234`
+---
 
-## 主要資料表
-roles, users, otp_verify, user_login_logs, insurance_companies, policy_types, policies, policy_coverages, policy_photos, policy_documents, beneficiaries, payments, payment_records, payment_reminders, expire_reminders, claims, claim_documents, notifications, addresses, vehicles, properties, agents, system_logs, settings
+# 🎯 專案特色
 
-## 作品集說明
-此版本保留可執行主介面 `AppFrame`，同時建立完整 Final Edition 分層架構，方便後續將每個 JFrame 與 DAO / Service / MySQL 功能逐步串接完成。
+* 👤 使用者登入／註冊
+* 🔐 OTP 驗證
+* 📄 保單管理
+* 💰 繳費管理
+* ⏰ 到期提醒
+* 📑 理賠申請
+* 📷 保單照片管理
+* 🧾 OCR 文件辨識
+* 🔔 通知中心
+* 📊 Dashboard 儀表板
+* 📈 統計分析
+* 🛠️ 管理者後台
+* 💾 資料備份
+* 🗄️ MySQL 資料庫
+* 🏗️ MVC 三層式架構
+
+---
+
+# ✨ 系統功能
+
+## 👤 使用者管理
+
+提供：
+
+* 會員註冊
+* 使用者登入
+* 忘記密碼
+* OTP 驗證
+* 個人資料管理
+* 密碼修改
+
+---
+
+## 📄 保單管理
+
+可管理：
+
+* 新增保單
+* 修改保單
+* 查詢保單
+* 刪除保單
+* 保單明細
+
+支援多種類型保單。
+
+---
+
+## 🛡️ 保單保障內容
+
+管理：
+
+* 保單類型
+* 保障內容
+* 保險公司
+* 受益人資料
+
+---
+
+## 💰 繳費管理
+
+提供：
+
+* 保費紀錄
+* 繳費提醒
+* 繳費歷史
+* 未繳查詢
+
+---
+
+## ⏰ 到期提醒
+
+系統自動提醒：
+
+* 保單到期
+* 保費到期
+* 保單更新
+
+---
+
+## 📑 理賠管理
+
+建立：
+
+* 理賠申請
+* 理賠文件
+* 理賠進度
+* 理賠紀錄
+
+---
+
+## 📷 文件管理
+
+支援：
+
+* 保單照片
+* 附件管理
+* OCR 文件辨識
+
+---
+
+## 📊 Dashboard
+
+統整：
+
+* 保單數量
+* 保費統計
+* 到期提醒
+* 通知資訊
+* 保單摘要
+
+---
+
+## 🔔 通知中心
+
+整合：
+
+* 系統通知
+* 保費提醒
+* 保單到期提醒
+
+---
+
+## 🛠️ 管理者後台
+
+管理：
+
+* 使用者
+* 保單
+* 保險公司
+* 類別
+* 系統設定
+* 系統日誌
+* 報表
+
+---
+
+# 🏗️ 系統架構
+
+本專案採用 MVC 設計模式。
+
+```text
+PolicyCare
+│
+├── Controller
+├── Service
+├── DAO
+├── Model
+├── Component
+├── Util
+├── Exception
+└── MySQL Database
+```
+
+---
+
+# 📂 專案結構
+
+```text
+src
+│
+├── controller
+├── service
+│   └── impl
+├── dao
+│   └── impl
+├── model
+├── component
+├── util
+└── exception
+```
+
+---
+
+# 💻 使用技術
+
+| 技術         | 說明          |
+| ---------- | ----------- |
+| Java       | JDK 11      |
+| Java Swing | GUI 使用者介面   |
+| MVC        | 系統架構        |
+| JDBC       | MySQL 資料庫連線 |
+| MySQL      | 關聯式資料庫      |
+| Eclipse    | 開發工具        |
+| Git        | 版本控制        |
+| GitHub     | 專案管理        |
+
+---
+
+# 🗃️ 資料庫設計
+
+主要資料表：
+
+* User
+* Policy
+* Company
+* PolicyType
+* PolicyCoverage
+* Beneficiary
+* Payment
+* PaymentRecord
+* PaymentReminder
+* ExpireReminder
+* ClaimDocument
+* Notification
+* Dashboard
+* Address
+* Vehicle
+* Property
+* Agent
+* OTPVerify
+* SystemLog
+* Report
+
+---
+
+# 🚀 執行方式
+
+## 1️⃣ Clone 專案
+
+```bash
+git clone https://github.com/你的GitHub帳號/PolicyCare.git
+```
+
+---
+
+## 2️⃣ 建立 MySQL 資料庫
+
+```sql
+CREATE DATABASE policycare;
+```
+
+---
+
+## 3️⃣ 修改資料庫設定
+
+請修改 `DBUtil.java` 中的資料庫連線資訊。
+
+```properties
+db.url=jdbc:mysql://localhost:3306/policycare
+db.user=root
+db.password=你的密碼
+```
+
+---
+
+## 4️⃣ 執行專案
+
+執行：
+
+```text
+Main.java
+```
+
+即可啟動系統。
+
+---
 
 
-## v4 Design System 更新
+# 🎥 系統展示
 
-本版新增 `component` 套件，建立 PolicyCare 專屬 Design System：
+```markdown
+## 系統操作影片
 
-- PCButton
-- PCCard
-- PCTextField
-- PCComboBox
-- PCIcon
-- PCTopBar
-- PCBottomNavigation
-- PCCircleChart
-- PCSummaryCard
-- PCPolicyCard
-- PCNotificationCard
+[▶ 點擊觀看展示影片](./media/PolicyCareDemo.mp4)
+```
 
-並已修正 `BaseMobileFrame.java` 與 `UITheme.java` 版本不一致導致的紅字問題。
+---
 
-詳細說明請看 `DESIGN_SYSTEM.md`。
+# 🔮 未來規劃
 
-## v4.1 更新
-- 登入頁移除多餘手機驗證欄位，恢復為 Email + 密碼登入。
-- 「註冊新帳號」按鈕已串接註冊頁。
-- 註冊成功後會寫入 MySQL `users` 資料表，預設角色為一般使用者 `USER`。
-- 修正 `users` 資料表使用 `role_id`，但 DAO 讀取 `role` 欄位造成登入錯誤的問題。
+* AI 保單分析
+* OCR 自動辨識保單內容
+* 雲端同步
+* Google Drive 備份
+* LINE Notify 推播
+* 行動版 Android App
+* iOS App
+* PDF 保單報表匯出
+* 保單到期智慧分析
+* 多人共享家庭保單管理
 
-## v4.2 更新
-- 登入首頁已恢復手機驗證碼欄位。
-- 註冊新帳號欄位已增加：姓名、生日、地址、手機、Email、密碼。
-- 註冊成功會寫入 users 資料表：name、birthday、address、phone、email、password。
-- Demo 版手機驗證碼會直接顯示，正式版可改串簡訊 API。
+---
 
-## v4.3 Admin Functions Update
+# 👨‍💻 作者
 
-本版已強化後台管理功能：
+**甘少棠**
 
-- 後台管理首頁：六大管理入口可點擊
-- 使用者管理：新增 / 搜尋 / 修改 / 刪除 / 匯出
-- 保單管理：新增 / 搜尋 / 修改 / 刪除 / 匯出
-- 保險公司管理：新增 / 搜尋 / 修改 / 刪除 / 匯出
-- 險種管理：新增 / 搜尋 / 修改 / 刪除 / 匯出
-- 理賠管理：新增 / 搜尋 / 修改 / 刪除 / 匯出
-- 系統紀錄：查看紀錄、清除畫面紀錄、匯出紀錄
-- 後台儀表板：可從統計卡片快速進入各管理頁
+UI / UX Designer｜Java Developer
 
-目前後台 CRUD 為 UI + 記憶體示範功能，方便畢業專題展示流程；後續可將 AdminCrudFrame 串接各 DAO / Service 寫入 MySQL。
+**PolicyCare－智慧保單管理系統**
 
-## v4.4 功能修正版
+---
 
-本版修正使用者回報的「按鈕可點但沒有實際功能」問題：
+# 📄 License
 
-- 我的帳戶：個人資料、變更密碼、通知設定、資料備份已改成可輸入與可操作頁面。
-- 個人資料：可編輯姓名、生日、地址、手機、Email，並完成儲存提示。
-- 變更密碼：新增目前密碼、新密碼、確認密碼驗證。
-- 通知設定：新增到期提醒、繳費提醒、理賠通知開關與提醒天數選擇。
-- 資料備份：可建立本機備份文字檔。
-- 後台管理：使用者管理、保單管理、保險公司管理、險種管理、理賠管理、系統紀錄可進入管理頁。
+MIT License
+
+Copyright © 2026 KST Studio
 
